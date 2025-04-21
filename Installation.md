@@ -118,3 +118,11 @@ simkl-scrobbler --version
 ```
 
 This should display the version number of the installed application.
+
+## 🎬 Media Player Configuration (Recommended)
+
+For the best experience with Simkl Scrobbler, it's strongly recommended to enable web interfaces on your media players. This allows for more accurate tracking of your watched content.
+
+**⚠️ Important:** Please refer to the [Media Players](Media-Players) documentation for detailed setup instructions for each supported player.
+
+After configuring your media player, run `simkl-scrobbler start` to begin tracking your media.

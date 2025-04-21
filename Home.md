@@ -17,10 +17,12 @@ SIMKL Movie Tracker is an automatic scrobbler for [SIMKL](https://simkl.com) tha
 ## Quick Start
 
 1. Install SIMKL Movie Tracker: `pip install simkl-scrobbler`
-2. Run the application: `simkl-scrobbler`
+2. Initialize the application: `simkl-scrobbler init`
 3. Authenticate with your SIMKL account
-4. Play media in your favorite player
-5. Watch your SIMKL profile update automatically!
+4. **Important**: [Configure your media player's web interface](Media-Players#-player-configuration-for-advanced-tracking) for best tracking accuracy
+5. Start the tracker: `simkl-scrobbler start`
+6. Play media in your favorite player
+7. Watch your SIMKL profile update automatically!
 
 ## Documentation
 
