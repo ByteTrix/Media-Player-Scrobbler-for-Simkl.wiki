@@ -12,11 +12,13 @@ This document tracks both completed features and planned improvements for Simkl 
 - [x] 🔌 Offline mode with backlog handling
 - [x] 🧠 Smart movie detection using guessit library
 - [x] 📦 Package distribution via PyPI
+- [x] 🖱️ Enhance the tray application with more controls
+- [x] 😙 New Icon and Logo
+- [x] 📛 Changed New Name
 
 ## 🚧 In Progress
 
 - [ ] 🚹 Option to User Set Completion Percentage and Edit it Later
-- [ ] 😙 New Icon and Logo
 - [ ] 🪜 Testing Cross-Platform
 - [ ] 📱 Improve notification system
 
@@ -28,7 +30,7 @@ This document tracks both completed features and planned improvements for Simkl 
 - [ ] 🔐 Enhanced authentication flow
 - [ ] 🧪 Create comprehensive automated test suite
 - [ ] 🔎 Add option to manually correct misidentified movies
-- [ ] 🖱️ Enhance the tray application with more controls
+
 
 ### Medium Term
 
@@ -52,15 +54,6 @@ These are good starting points for new contributors:
 - [ ] ⚡ Performance optimizations
 - [ ] 🧪 Create additional tests
 
-## 📆 Release Planning
 
-### v1.5.0
-- Codebase Refactor
-- Improved notifications
-- More Menu in tray
-
-### v1.5.5
-- Manual correction of misidentified content
-- Enhanced tray application
 
 _Note: Timeline is approximate and subject to change based on contributor availability._
