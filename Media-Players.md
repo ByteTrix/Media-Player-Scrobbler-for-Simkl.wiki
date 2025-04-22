@@ -79,15 +79,13 @@ graph TD
 2. Select "All" settings (bottom left)
 3. Navigate to Interface > Main interfaces
 4. Check "Web" option
-5. **Required**: In the "Lua HTTP" section, set a password (we recommend using "simkl")
-   - Expand "Lua" > "Lua HTTP" and set a password in the "Password" field
-   - The password is required for Simkl Scrobbler to access playback information
+5. **Must**: Set a password in the "Lua HTTP" section (use password : simkl)
 6. Click "Save"
 7. Restart VLC
 
-**Default Address**: http://127.0.0.1:8080/
+See this Guide for best Understanding : [VLC Web Interface](https://github.com/azrafe7/vlc4youtube/blob/55946aaea09375cfa4dc0dbae0428ad13eb9e046/instructions/how-to-enable-vlc-web-interface.md)
 
-**📌 Note**: For a more detailed guide with screenshots on enabling the VLC web interface, see [this step-by-step guide](https://github.com/azrafe7/vlc4youtube/blob/master/instructions/how-to-enable-vlc-web-interface.md).
+**Default Address**: http://127.0.0.1:8080/ 👈 Open this and Enter the Password You've Set (Make Sure VLC is Opened in Background)
 
 ### 🎬 MPC-HC/BE (Windows only)
 
