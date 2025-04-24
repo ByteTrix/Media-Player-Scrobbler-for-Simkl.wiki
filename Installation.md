@@ -14,7 +14,7 @@ This guide covers detailed installation instructions for Media Player Scrobbler 
 pip install simkl-mps
 
 # Initialize with your Simkl account
-simkl-mps i    # or: simkl-mps init
+simkl-mps s    # or: simkl-mps start
 ```
 
 **After Installation Setup the Web Interface in Supported Players**
