@@ -1,250 +1,280 @@
-# 🎬 Supported Media Players
+# 🎥 Supported Media Players
 
-This document details the media players compatible with MPS for SIMKL and how to configure them for optimal tracking.
+This guide provides comprehensive information about compatible media players and detailed configuration instructions to ensure optimal movie tracking performance.
 
-## 📋 Player Compatibility Matrix
+## ⚠️ Important: Media Player Configuration
+
+**Media player configuration is a critical step for accurate movie tracking.** While the application can work with basic window title detection, configuring your media players for advanced tracking significantly improves accuracy and reliability.
 
 ```mermaid
 graph TD
-    A[Media Players] --> B[Basic Support]
+    A[Tracking Methods] --> B[Basic Tracking]
     A --> C[Advanced Tracking]
-    
-    B -->|Window Title Detection| D[Any Player with Visible Filename]
-    
-    C --> E[VLC]
-    C --> F[MPV]
-    C --> G[MPC-HC/BE]
-    
-    E -->|Web Interface| I[Position Tracking]
-    F -->|IPC Socket| I
-    G -->|Web Interface| I
-    
-    I --> J[Accurate Scrobbling]
-    
+    B -->|Window Title Only| D[Limited Accuracy]
+    C -->|Player API Integration| E[High Accuracy]
+    C --> F[Required Setup]
+    F --> G[Player Configuration]
+    G --> H[Optimal Performance]
     style A fill:#4285f4,stroke:#333,stroke-width:2px,color:#fff
     style C fill:#34a853,stroke:#333,stroke-width:2px,color:#fff
-    style J fill:#fbbc05,stroke:#333,stroke-width:2px
+    style H fill:#fbbc05,stroke:#333,stroke-width:2px,color:#fff
 ```
 
-### Windows Support
+## 🗂️ Compatibility Matrix
 
-| Media Player | Basic Support | Advanced Position Tracking | Configuration Method |
-|--------------|:-------------:|:---------------------------:|---------------------|
-| VLC | ✅ | ✅ | Web interface (port 8080) |
-| MPC-HC/BE | ✅ | ✅ | Web interface (port 13579) |
-| MPV | ✅ | ✅ | IPC socket (named pipe) |
-| PotPlayer | ✅ | ✅ | Web interface (port 8080) [Still in Testing] |
-| Windows Media Player | ✅ | ❌ | Window title only |
-| SMPlayer | ✅ | ❌ | Window title only |
-| KMPlayer | ✅ | ❌ | Window title only |
-| GOM Player | ✅ | ❌ | Window title only |
+| Player                | Windows | macOS | Linux | Advanced Tracking | Configuration Difficulty |
+|-----------------------|:-------:|:-----:|:-----:|:----------------:|:----------------------:|
+| VLC                   | ✅      | ✅    | ✅    | ✅              | Easy                   |
+| MPV                   | ✅      | ✅    | ✅    | ✅              | Moderate               |
+| MPC-HC/BE             | ✅      | ❌    | ❌    | ✅              | Easy                   |
+| PotPlayer             | ✅      | ❌    | ❌    | ✅              | Easy                   |
+| Windows Media Player  | ✅      | ❌    | ❌    | ❌              | Not Available          |
+| QuickTime             | ❌      | ✅    | ❌    | ❌              | Not Available          |
+| Infuse                | ❌      | ✅    | ❌    | ✅              | Moderate               |
+| Other Players         | ✅      | ✅    | ✅    | ❌              | Not Available          |
 
-### macOS Support
+> **Note**: The application currently supports **movie tracking only**. TV show support is planned for future updates.
 
-| Media Player | Basic Support | Advanced Position Tracking | Configuration Method |
-|--------------|:-------------:|:---------------------------:|---------------------|
-| VLC | ✅ | ✅ | Web interface (port 8080) |
-| MPV | ✅ | ✅ | IPC socket (UNIX socket) |
-| QuickTime | ✅ | ❌ | Window title only |
-| Elmedia Player | ✅ | ❌ | Window title only |
-| Movist Pro | ✅ | ❌ | Window title only |
+---
 
-### Linux Support
+## 🪟 Windows Media Player Configuration
 
-| Media Player | Basic Support | Advanced Position Tracking | Configuration Method |
-|--------------|:-------------:|:---------------------------:|---------------------|
-| VLC | ✅ | ✅ | Web interface (port 8080) |
-| MPV | ✅ | ✅ | IPC socket (UNIX socket) |
-| SMPlayer | ✅ | ❌ | Window title only |
-| Totem | ✅ | ❌ | Window title only |
-| Kaffeine | ✅ | ❌ | Window title only |
-
-## 🎯 Understanding Tracking Methods
-
-### Basic Support vs. Advanced Tracking
+### VLC Media Player (Recommended)
 
 ```mermaid
-graph LR
-    A[Tracking Methods] --> B[Basic Support]
-    A --> C[Advanced Tracking]
-    
-    B -->|Window Title| D[Generic Detection]
-    D --> E[Estimated Progress]
-    
-    C -->|Player API| F[Direct Connection]
-    F --> G[Precise Position Data]
-    
-    E --> H[Less Accurate]
-    G --> I[More Accurate]
-    
-    style A fill:#4285f4,stroke:#333,stroke-width:2px,color:#fff
-    style B fill:#fbbc05,stroke:#333,stroke-width:2px
-    style C fill:#34a853,stroke:#333,stroke-width:2px,color:#fff
+flowchart TD
+    A[Open VLC] --> B[Tools → Preferences]
+    B --> C[Show Settings: All]
+    C --> D[Interface → Main interfaces]
+    D --> E[Check 'Web' option]
+    E --> F[Interface → Main interfaces → Lua]
+    F --> G[Set HTTP Password]
+    G --> H[Save & Restart VLC]
+    style A fill:#d4f1f9,stroke:#333,stroke-width:2px
+    style H fill:#d5f5e3,stroke:#333,stroke-width:2px
 ```
 
-#### Basic Support (All Players)
-- Works by monitoring the player's window title
-- Extracts media information from the filename shown in the title
-- Estimates when you've watched enough to mark as completed
-- No player configuration required
+**Step-by-Step Configuration:**
+1. Open VLC Media Player
+2. Navigate to **Tools → Preferences**
+3. At the bottom left, change **Show settings** to **All**
+4. Navigate to **Interface → Main interfaces**
+5. Check the box for **Web** to enable the web interface
+6. Go to **Interface → Main interfaces → Lua**
+7. Set a password in the **Lua HTTP Password** field (remember this password)
+8. Optional: Change the port number (default is 8080)
+9. Click **Save** and restart VLC
 
-#### Advanced Tracking (Selected Players)
-- Connects directly to the media player's API
-- Retrieves exact playback position and total duration
-- Accurately calculates completion percentage
-- Requires specific player configuration (see below)
+**Verification:**
+- The scrobbler will automatically connect to VLC on port 8080 (or your custom port)
+- Play a movie in VLC to test - you should see accurate position tracking
 
-## ⚙️ Player Configuration Guide
+### MPV Media Player
 
-### VLC Media Player
-
-<details>
-<summary><b>Enabling the VLC Web Interface</b></summary>
-
-1. Open VLC and go to **Tools** > **Preferences** (or **VLC** > **Preferences** on macOS)
-2. Click **Show settings: All** at the bottom left
-3. Navigate to **Interface** > **Main interfaces**
-4. Check the box for **Web**
-5. Go to **Interface** > **Main interfaces** > **Lua**
-6. Set a password in **Lua HTTP Password** (recommended: `simkl`)
-7. Keep the default port (8080) or change it if needed
-8. Click **Save** and restart VLC
-
-**Testing:** Open `http://localhost:8080` in your browser. You should see the VLC web interface.
-
-**Configuration Options:**
-```ini
-# In .simkl_mps.env:
-SIMKL_VLC_PORT=8080
-SIMKL_VLC_PASSWORD=simkl
-```
-</details>
-
-### MPV Player
-
-<details>
-<summary><b>Setting Up MPV IPC Socket</b></summary>
-
-1. Create or locate the MPV configuration directory:
-   - Windows: `%APPDATA%\mpv\`
-   - macOS/Linux: `~/.config/mpv/`
-2. Create or edit `mpv.conf` in this directory
-3. Add the following line:
+**Windows Configuration:**
+1. Locate or create the MPV configuration directory:
+   - Navigate to `%APPDATA%\mpv\` (create it if it doesn't exist)
+2. Create or edit `mpv.conf` file
+3. Add the following lines:
    ```
-   # For Windows:
+   # Enable IPC socket for advanced tracking
    input-ipc-server=\\.\pipe\mpvsocket
-   
-   # For macOS/Linux:
-   input-ipc-server=/tmp/mpvsocket
    ```
 4. Save the file and restart MPV
 
-**IINA (macOS):** Open IINA Preferences > Advanced and add the socket configuration.
+**Verification:**
+- Play a movie in MPV
+- The scrobbler will connect to the pipe socket
+- Position data should be accurately tracked
 
-**Configuration Options:**
-```ini
-# In .simkl_mps.env:
-# For Windows:
-SIMKL_MPV_SOCKET_PATH=\\.\pipe\mpvsocket
+### MPC-HC/BE (Media Player Classic)
 
-# For macOS/Linux:
-SIMKL_MPV_SOCKET_PATH=/tmp/mpvsocket
+```mermaid
+flowchart TD
+    A[Open MPC-HC/BE] --> B[View → Options]
+    B --> C[Player → Web Interface]
+    C --> D[Enable Web Interface]
+    D --> E[Set port to 13579]
+    E --> F[Save & Restart]
+    style A fill:#d4f1f9,stroke:#333,stroke-width:2px
+    style F fill:#d5f5e3,stroke:#333,stroke-width:2px
 ```
-</details>
 
-### MPC-HC / MPC-BE (Windows Only)
+**Step-by-Step Configuration:**
+1. Open MPC-HC or MPC-BE
+2. Navigate to **View → Options**
+3. Go to **Player → Web Interface**
+4. Check **Listen on port:** and ensure it's set to **13579** (default)
+5. Click **OK** and restart MPC
 
-<details>
-<summary><b>Configuring MPC Web Interface</b></summary>
+**Verification:**
+- Play a movie in MPC
+- The scrobbler will connect to the web interface
+- Position data should be accurately tracked
 
-1. Open MPC-HC/BE and go to **View** > **Options**
-2. Navigate to **Player** > **Web Interface** (or just **Web Interface** in MPC-BE)
-3. Check **Listen on port:** (default is 13579)
-4. Click **OK** and restart MPC
+### PotPlayer
 
-**Testing:** Open `http://localhost:13579` in your browser. You should see the MPC web interface.
+**Configuration Steps:**
+1. Open PotPlayer
+2. Navigate to **Preferences** (F5)
+3. Go to **Network → Remote Control**
+4. Enable **HTTP control**
+5. Set the port to **8080** (or another port of your choice)
+6. Click **OK** and restart PotPlayer
 
-**Configuration Options:**
-```ini
-# In .simkl_mps.env:
-SIMKL_MPC_PORT=13579
-```
-</details>
+**Verification:**
+- The scrobbler connects to PotPlayer's HTTP control interface
+- Position data should be accurately tracked during playback
 
-### PotPlayer (Windows Only) [Testing]
+---
 
-<details>
-<summary><b>Enabling PotPlayer Web Interface</b></summary>
+## 🍏 macOS Media Player Configuration
 
-1. Open PotPlayer and press **F5** to open Preferences
-2. Navigate to **Others** > **Web Control Interface**
-3. Check **Listen to HTTP request on port:** (default is 8080)
-4. Click **Apply** and **OK**, then restart PotPlayer
+### VLC Media Player
 
-**Testing:** Open `http://localhost:8080` in your browser. You should see the PotPlayer web interface.
+Follow the same configuration steps as shown in the Windows VLC section above.
 
-**Configuration Options:**
-```ini
-# In .simkl_mps.env:
-SIMKL_POTPLAYER_PORT=8080
-```
-</details>
+### MPV Media Player
 
-## 💡 Optimizing Media Detection
+1. Create or locate the MPV configuration directory:
+   - `~/.config/mpv/` (create it if it doesn't exist)
+2. Create or edit `mpv.conf`
+3. Add the following line:
+   ```
+   # Enable IPC socket for advanced tracking
+   input-ipc-server=/tmp/mpvsocket
+   ```
+4. Save and restart MPV
 
-### Filename Best Practices
+### Infuse (Apple TV/iOS)
+
+Infuse requires special configuration through its settings menu.
+
+---
+
+## 🐧 Linux Media Player Configuration
+
+### VLC Media Player
+
+Follow the same configuration steps as shown in the Windows VLC section above.
+
+### MPV Media Player
+
+1. Create or locate the MPV configuration directory:
+   - `~/.config/mpv/` (create it if it doesn't exist)
+2. Create or edit `mpv.conf`
+3. Add the following line:
+   ```
+   # Enable IPC socket for advanced tracking
+   input-ipc-server=/tmp/mpvsocket
+   ```
+4. Ensure the socket path has appropriate permissions
+5. Save and restart MPV
+
+---
+
+## 🧠 Tracking Methods Explained
 
 ```mermaid
 graph LR
-    A[Optimal Filename Format] --> B[Movies]
-    A --> C[TV Shows]
-    
-    B --> D["MovieTitle (Year).ext"]
-    C --> E["ShowTitle SXXEXX.ext"]
-    
-    D --> F["Inception (2010).mkv"]
-    E --> G["Breaking Bad S01E01.mp4"]
-    
+    A[Player Integration Methods] --> B[Web Interface]
+    A --> C[IPC Socket]
+    A --> D[Window Title]
+    B --> E[VLC, MPC, PotPlayer]
+    C --> F[MPV]
+    D --> G[Other Players]
+    E --> H[Position + Filename]
+    F --> H
+    G --> I[Filename Only]
+    H --> J[High Accuracy]
+    I --> K[Basic Accuracy]
     style A fill:#4285f4,stroke:#333,stroke-width:2px,color:#fff
+    style J fill:#34a853,stroke:#333,stroke-width:2px,color:#fff
+    style K fill:#fbbc05,stroke:#333,stroke-width:2px
 ```
 
-#### Movie Filename Format
-- Include the full movie title
-- Add the release year in parentheses
-- Example: `Inception (2010).mkv`
+### Advanced Tracking
+With advanced tracking (properly configured players):
+- Exact playback position is known
+- Precise tracking of watch progress
+- Accurate determination of when a movie is completed
+- Better handling of pauses and skips
 
-#### TV Show Filename Format
-- Include the full show title
-- Use standard season/episode notation (S01E01)
-- Example: `Breaking Bad S01E01.mp4`
+### Basic Tracking
+Without player configuration:
+- Relies only on window titles
+- Less accurate progress estimation
+- May miss some watch events
+- More prone to false positives/negatives
 
-## 🔧 Troubleshooting Player Integration
+---
 
-### Common Issues and Solutions
+## 🏷️ Filename Best Practices
 
-| Problem | Possible Causes | Solutions |
-|---------|----------------|-----------|
-| Cannot connect to VLC | Web interface not enabled<br>Wrong password | Check VLC settings<br>Verify password in config |
-| MPV socket not found | Wrong socket path<br>Config not saved | Verify configuration<br>Check file permissions |
-| MPC web interface not responding | Interface not enabled<br>Port conflict | Check MPC settings<br>Try different port |
-| Position tracking not working | Player not supported<br>Connection issue | Use supported player<br>Verify settings |
+For optimal movie identification, follow these naming conventions:
 
-### Testing Your Configuration
+```mermaid
+graph TD
+    A[Optimal Movie Filename Format] --> B["MovieTitle (Year).ext"]
+    B --> C["Inception (2010).mkv"]
+    B --> D["The Godfather (1972).mp4"]
+    B --> E["Parasite (2019).avi"]
+    style A fill:#4285f4,stroke:#333,stroke-width:2px,color:#fff
+    style C fill:#d5f5e3,stroke:#333,stroke-width:2px
+    style D fill:#d5f5e3,stroke:#333,stroke-width:2px
+    style E fill:#d5f5e3,stroke:#333,stroke-width:2px
+```
 
-To verify your player is properly configured:
+**Recommended Format:** `MovieTitle (Year).extension`
 
-1. Start your media player with advanced tracking enabled
-2. Run MPS for SIMKL with debug logging:
+**Examples:**
+- `Inception (2010).mkv`
+- `The Shawshank Redemption (1994).mp4`
+- `Pulp Fiction (1994).avi`
+
+**Additional Tips:**
+- Include the year for better identification
+- Avoid extra text like quality info or release group names in main filename
+- Remove unnecessary punctuation
+- If the movie has a subtitle, include it: `Movie Title: Subtitle (Year).ext`
+
+---
+
+## 🛠️ Troubleshooting Player Configuration
+
+| Issue | Possible Cause | Solution |
+|-------|----------------|----------|
+| VLC connection fails | Web interface not enabled | Enable web interface in VLC settings |
+| | Wrong password | Check the password in VLC Lua HTTP settings |
+| | Port conflict | Change the port in VLC settings |
+| MPV socket error | Incorrect socket path | Verify the path in mpv.conf matches expectations |
+| | Permission issues | Check file permissions on the socket |
+| MPC-HC not detected | Web interface disabled | Enable web interface in MPC options |
+| | Wrong port | Verify port is set to 13579 |
+| PotPlayer not tracking | HTTP control disabled | Enable HTTP control in preferences |
+| General tracking issues | Filename format | Ensure movie files follow naming best practices |
+
+### Testing Player Configuration
+
+1. Configure your media player according to the instructions
+2. Start the Media Player Scrobbler for Simkl with debug logging:
    ```bash
    simkl-mps tray --debug
    ```
-3. Play a media file
-4. Check the logs for `Connected to [player]` and position data
+3. Play a movie in your configured media player
+4. Check the logs for connection messages and position data
+5. If successful, position data should appear in the logs
 
-### Alternative Approaches
+---
 
-If advanced tracking isn't working:
+## 📊 Player Comparison
 
-1. **Use window title detection:** Works with any player showing filenames
-2. **Try a different supported player:** VLC works well on all platforms
-3. **Name files clearly:** Good filenames help with basic detection
+| Feature | VLC | MPV | MPC-HC/BE | PotPlayer |
+|---------|-----|-----|-----------|-----------|
+| Ease of configuration | ★★★★☆ | ★★★☆☆ | ★★★★☆ | ★★★★☆ |
+| Cross-platform | ✅ | ✅ | ❌ | ❌ |
+| Position accuracy | High | Very High | High | High |
+| Resource usage | Moderate | Low | Low | Moderate |
+| Recommended for | Beginners | Power users | Windows users | Windows users |
+
+The best player for tracking depends on your platform and preferences, but properly configured **VLC** offers the most universal compatibility and reliable tracking.
