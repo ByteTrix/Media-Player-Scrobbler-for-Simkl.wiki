@@ -1,32 +1,31 @@
 # 📋 Todo List
 
-This document tracks both completed features and planned improvements for Media Player Scrobbler for SIMKL.
+Tracks completed features and planned improvements for MPS for SIMKL.
+
+- For installation and usage, see the [index](index) and platform guides.
+- For player setup, see the [Media Players Guide](media-players).
+- For advanced/dev info, see [Advanced & Developer Guide](configuration).
 
 ## ✅ Completed
-
-- [x] 🌍 Cross-platform support (Windows, macOS, Linux)
-- [x] 🎮 Integration with multiple media players
-- [x] 🔄 ~~Background service implementation~~
-- [x] 📊 Position tracking for media players with web interfaces
-- [x] 🖥️ System tray application
-- [x] 🔌 Offline mode with backlog handling
-- [x] 🧠 Smart movie detection using guessit library
-- [x] 📦 Package distribution via PyPI
-- [x] 😙 New Icon/Logo and Name
-- [x] 🖱️ Enhance the tray application with more controls
-- [x] 📱 Improve notification system
-- [x] 🔐 Enhanced authentication flow
+- [x] 👨🏻‍💻 Cross-platform support (Windows, macOS, Linux)
+- [x] 📥 System tray app
+- [x] ⛔ Offline mode with backlog
+- [x] 🧠 Smart movie detection
+- [x] 📦 PyPI package
+- [x] 😍 New icon/logo
+- [x] 🎛️ Enhanced tray controls
+- [x] 🔔 Improved notifications
+- [x] ⛓️ Enhanced authentication
 
 ## 🚧 In Progress
-
-- [x] 🏦 Create installers for cross platform(Windows only Tested)
-- [ ] 🚹 Option to User Set Completion Percentage and Edit it Later
-- [ ] 🪜 Testing Cross-Platform
+- 💻 Cross-platform testing
+- 💾 Option to set/edit completion percentage
 
 ## 📝 Planned Features
 
 ### Short Term
 
+- [ ] 😈 Auto download and install latest Update
 - [ ] 🧪 Create comprehensive automated test suite
 - [ ] 🔎 Add option to manually correct misidentified movies
 
@@ -53,6 +52,4 @@ These are good starting points for new contributors:
 - [ ] ⚡ Performance optimizations
 - [ ] 🧪 Create additional tests
 
-
-
-_Note: Timeline is approximate and subject to change based on contributor availability._
+_Note: Timeline is approximate and subject to change._

@@ -27,10 +27,9 @@ graph TD
 | VLC                   | ✅      | ✅    | ✅    | ✅              | Easy                   |
 | MPV                   | ✅      | ✅    | ✅    | ✅              | Moderate               |
 | MPC-HC/BE             | ✅      | ❌    | ❌    | ✅              | Easy                   |
-| PotPlayer             | ✅      | ❌    | ❌    | ✅              | Easy                   |
+| Infuse                | ❌      | ✅    | ❌    | ✅              | Moderate               |
 | Windows Media Player  | ✅      | ❌    | ❌    | ❌              | Not Available          |
 | QuickTime             | ❌      | ✅    | ❌    | ❌              | Not Available          |
-| Infuse                | ❌      | ✅    | ❌    | ✅              | Moderate               |
 | Other Players         | ✅      | ✅    | ✅    | ❌              | Not Available          |
 
 > **Note**: The application currently supports **movie tracking only**. TV show support is planned for future updates.
@@ -40,19 +39,6 @@ graph TD
 ## 🪟 Windows Media Player Configuration
 
 ### VLC Media Player (Recommended)
-
-```mermaid
-flowchart TD
-    A[Open VLC] --> B[Tools → Preferences]
-    B --> C[Show Settings: All]
-    C --> D[Interface → Main interfaces]
-    D --> E[Check 'Web' option]
-    E --> F[Interface → Main interfaces → Lua]
-    F --> G[Set HTTP Password]
-    G --> H[Save & Restart VLC]
-    style A fill:#d4f1f9,stroke:#333,stroke-width:2px
-    style H fill:#d5f5e3,stroke:#333,stroke-width:2px
-```
 
 **Step-by-Step Configuration:**
 1. Open VLC Media Player
@@ -64,6 +50,10 @@ flowchart TD
 7. Set a password in the **Lua HTTP Password** field (remember this password)
 8. Optional: Change the port number (default is 8080)
 9. Click **Save** and restart VLC
+10. Visit http://localhost:8080/
+11. Enter Your Password (Set in Step 7) 
+
+> For Detailed Step by Step Config [Config with Images](https://github.com/azrafe7/vlc4youtube/blob/55946aaea09375cfa4dc0dbae0428ad13eb9e046/instructions/how-to-enable-vlc-web-interface) - Make Sure to set a Password
 
 **Verification:**
 - The scrobbler will automatically connect to VLC on port 8080 (or your custom port)
@@ -73,14 +63,16 @@ flowchart TD
 
 **Windows Configuration:**
 1. Locate or create the MPV configuration directory:
+   - Press `Win+R` and enter `%APPDATA%` to open the Roaming folder
+   Or
    - Navigate to `%APPDATA%\mpv\` (create it if it doesn't exist)
-2. Create or edit `mpv.conf` file
-3. Add the following lines:
+3. Create or edit `mpv.conf` file
+4. Add the following lines:
    ```
    # Enable IPC socket for advanced tracking
    input-ipc-server=\\.\pipe\mpvsocket
    ```
-4. Save the file and restart MPV
+5. Save the file and restart MPV
 
 **Verification:**
 - Play a movie in MPV
@@ -88,17 +80,6 @@ flowchart TD
 - Position data should be accurately tracked
 
 ### MPC-HC/BE (Media Player Classic)
-
-```mermaid
-flowchart TD
-    A[Open MPC-HC/BE] --> B[View → Options]
-    B --> C[Player → Web Interface]
-    C --> D[Enable Web Interface]
-    D --> E[Set port to 13579]
-    E --> F[Save & Restart]
-    style A fill:#d4f1f9,stroke:#333,stroke-width:2px
-    style F fill:#d5f5e3,stroke:#333,stroke-width:2px
-```
 
 **Step-by-Step Configuration:**
 1. Open MPC-HC or MPC-BE
@@ -111,20 +92,6 @@ flowchart TD
 - Play a movie in MPC
 - The scrobbler will connect to the web interface
 - Position data should be accurately tracked
-
-### PotPlayer
-
-**Configuration Steps:**
-1. Open PotPlayer
-2. Navigate to **Preferences** (F5)
-3. Go to **Network → Remote Control**
-4. Enable **HTTP control**
-5. Set the port to **8080** (or another port of your choice)
-6. Click **OK** and restart PotPlayer
-
-**Verification:**
-- The scrobbler connects to PotPlayer's HTTP control interface
-- Position data should be accurately tracked during playback
 
 ---
 
@@ -146,9 +113,21 @@ Follow the same configuration steps as shown in the Windows VLC section above.
    ```
 4. Save and restart MPV
 
-### Infuse (Apple TV/iOS)
+### Infuse (macOS)
 
-Infuse requires special configuration through its settings menu.
+Infuse is a popular media player for macOS (and iOS/Apple TV). To enable tracking with Infuse:
+
+1. Ensure Infuse is running on your Mac.
+2. Enable network sharing or remote control features in Infuse settings (if available).
+3. Make sure your Mac firewall allows connections from the scrobbler.
+4. The scrobbler will attempt to detect Infuse windows and parse titles for tracking.
+5. Advanced integration may require additional setup in future releases.
+
+> **Note:** Infuse support is experimental and may require further configuration or updates.
+
+### QuickTime
+
+Basic window title tracking only. No advanced integration available.
 
 ---
 
@@ -180,7 +159,7 @@ graph LR
     A[Player Integration Methods] --> B[Web Interface]
     A --> C[IPC Socket]
     A --> D[Window Title]
-    B --> E[VLC, MPC, PotPlayer]
+    B --> E[VLC, MPC]
     C --> F[MPV]
     D --> G[Other Players]
     E --> H[Position + Filename]
@@ -236,7 +215,7 @@ graph TD
 - Include the year for better identification
 - Avoid extra text like quality info or release group names in main filename
 - Remove unnecessary punctuation
-- If the movie has a subtitle, include it: `Movie Title: Subtitle (Year).ext`
+
 
 ---
 
@@ -251,7 +230,6 @@ graph TD
 | | Permission issues | Check file permissions on the socket |
 | MPC-HC not detected | Web interface disabled | Enable web interface in MPC options |
 | | Wrong port | Verify port is set to 13579 |
-| PotPlayer not tracking | HTTP control disabled | Enable HTTP control in preferences |
 | General tracking issues | Filename format | Ensure movie files follow naming best practices |
 
 ### Testing Player Configuration
@@ -269,12 +247,12 @@ graph TD
 
 ## 📊 Player Comparison
 
-| Feature | VLC | MPV | MPC-HC/BE | PotPlayer |
-|---------|-----|-----|-----------|-----------|
-| Ease of configuration | ★★★★☆ | ★★★☆☆ | ★★★★☆ | ★★★★☆ |
+| Feature | VLC | MPV | MPC-HC/BE | Infuse |
+|---------|-----|-----|-----------|--------|
+| Ease of configuration | ★★★★☆ | ★★☆☆☆ | ★★★★☆ | ★★★☆☆ |
 | Cross-platform | ✅ | ✅ | ❌ | ❌ |
-| Position accuracy | High | Very High | High | High |
+| Position accuracy | Very High | High | Very High | High |
 | Resource usage | Moderate | Low | Low | Moderate |
-| Recommended for | Beginners | Power users | Windows users | Windows users |
+| Recommended for | Beginners | Power users | Windows users | Mac users |
 
 The best player for tracking depends on your platform and preferences, but properly configured **VLC** offers the most universal compatibility and reliable tracking.
