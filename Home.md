@@ -6,7 +6,7 @@
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-blue.svg)]()
 
 <div align="center">
-  <img src="https://github.com/kavinthangavel/Media-Player-Scrobbler-for-Simkl/blob/6cc5efb7bb06fdaf077b8bec6e2f194c591cf267/simkl_mps/assets/simkl-mps.png" alt="SIMKL MPS Logo" width="120"/>
+  <img src="images/simkl-mps.png" alt="SIMKL MPS Logo" width="120"/>
   <br/>
   <em>Automatic movie tracking for all your media players</em>
 </div>
