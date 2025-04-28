@@ -6,7 +6,7 @@
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-blue.svg)]()
 
 <div align="center">
-  <img src="images/simkl-mps.png" alt="SIMKL MPS Logo" width="120"/>
+  <img src="../simkl_mps/assets/simkl-mps.png" alt="SIMKL MPS Logo" width="120"/>
   <br/>
   <em>Automatic movie tracking for all your media players</em>
 </div>
@@ -37,7 +37,7 @@ After installation, authenticate with SIMKL and **configure your media players**
 ## 🔍 How It Works
 
 ```mermaid
-graph LR
+graph TD
     A[Media Player] -->|Playback Info| B[MPS for SIMKL]
     B -->|Extract & Parse| C[Identify Media Title]
     C -->|Search| D[SIMKL API]
