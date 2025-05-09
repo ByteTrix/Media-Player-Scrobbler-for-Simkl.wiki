@@ -19,7 +19,7 @@ Tracks completed features and planned improvements for MPS for SIMKL.
 - [x] ⛓️ Enhanced authentication [#28](https://github.com/ByteTrix/Media-Player-Scrobbler-for-Simkl/pull/28)
 - [x] ©️ Enhanced Media Name Tracking [#44](https://github.com/ByteTrix/Media-Player-Scrobbler-for-Simkl/pull/44)
 - [x] 💾 Option to set/edit completion percentage in tray app [#48](https://github.com/ByteTrix/Media-Player-Scrobbler-for-Simkl/pull/48)
-- [x] 🕒 Local Watch History page (HTML/CSS/JS) [#49] (https://github.com/ByteTrix/Media-Player-Scrobbler-for-Simkl/pull/49)
+- [x] 🕒 Local Watch History page (HTML/CSS/JS) [#49](https://github.com/ByteTrix/Media-Player-Scrobbler-for-Simkl/pull/49)
 - [x] 📺 TV shows and anime scrobbling [#50](https://github.com/ByteTrix/Media-Player-Scrobbler-for-Simkl/pull/50)
 - [x] 🔍 Advanced search and filtering of watched content in Local History [#51](https://github.com/ByteTrix/Media-Player-Scrobbler-for-Simkl/pull/51)
 
