@@ -1,8 +1,8 @@
 # 🎮 Usage Guide
 
-This guide explains how to use MPS for SIMKL to track your movies and sync with your SIMKL profile.
+This guide explains how to use MPS for SIMKL to track your media and sync with your SIMKL profile.
 
-- For installation, see the [Windows Guide](windows-guide), [Linux Guide](linux-guide), or [Mac Guide](mac-guide).
+- For installation, see the [Windows Guide](windows-guide), [Linux Guide](linux-guide), or [macOS Guide](mac-guide).
 - For player setup, see the [Media Players Guide](media-players).
 
 ## 🏁 Getting Started
@@ -10,7 +10,7 @@ This guide explains how to use MPS for SIMKL to track your movies and sync with 
 1. Install the app for your platform (see guides above).
 2. Authenticate with SIMKL on first run.
 3. **Configure your media players** (see [Media Players Guide](media-players)).
-4. Play movies in your configured player. The app tracks and syncs progress automatically.
+4. Play media in your configured player. The app tracks and syncs progress automatically.
 
 ## 🖥️ Windows (EXE)
 - Just install and launch. The app runs in the tray —no commands needed.
@@ -21,21 +21,20 @@ This guide explains how to use MPS for SIMKL to track your movies and sync with 
 - Start with `simkl-mps tray` or `simkl-mps start`.
 - Tray icon provides controls and status.
 
-## 🍏 Mac (pip, untested)
-- Install with pip (see [Mac Guide](mac-guide)).
+## 🍏 Mac (pip, experimental)
+- Install with pip (see [macOS Guide](mac-guide)).
 - Start with `simkl-mps tray` or `simkl-mps start`.
 - Tray icon provides controls and status.
 - 
-> Note: Mac support is experimental and untested.
+> Note: Mac support is experimental.
 
 ## 📺 TV Shows & Anime Tracking
 
-MPS for SIMKL now supports automatic tracking of TV shows and anime, in addition to movies.
+MPS for SIMKL supports movies, TV shows, and anime.
 
-- TV show and anime episodes are detected and scrobbled as you watch them in supported players.
-- All types (movies, shows, anime) appear in your local and online history.
-- For best results, use clear filenames (e.g. `Show.Name.S01E02.mkv` or `Anime.Title.12.mp4`).
-- See the [Media Players Guide](media-players) for player-specific setup.
+- Episode detection and scrobbling work in supported players.
+- All media types appear in local and online history.
+- Use clear filenames for best matching (e.g. `Show.Name.S01E02.mkv`, `Anime.Title.12.mp4`).
 
 ---
 
@@ -60,47 +59,43 @@ MPS for SIMKL uses the system tray/notification area to show its current status 
 | ![Stopped](images/simkl-mps-stopped.png) | **Stopped** | App is inactive and not tracking (but still running in tray) |
 | ![Error](images/simkl-mps-error.png) | **Error** | There's an issue with the app (authentication, API, etc.) |
 
-Right-click the tray icon to access the app menu with options to:
-- Start/stop/pause monitoring
-- View currently detected media
-- Access settings
-- **Tools:**
-    - **Try Scrobble Again:** If media is misidentified or fails to scrobble, use this option. It clears the cache for the currently playing item and attempts to re-identify and scrobble it. You'll see a notification like `Attempting to re-identify 'Your Media Title'...` when triggered, followed by the usual scrobbling notifications if successful.
-    - **Clear Cache:** Removes all cached media identification data and backlog entries. This option:
-        - Clears all stored media cache files
-        - Removes all backlog data (pending scrobbles)
-        - Resets currently tracked media
-        - Shows a confirmation dialog before proceeding
-        - Helpful when experiencing persistent identification issues or after major updates
-    - **Clear All Data:** Completely resets the application by removing:
-        - All cached media data
-        - All log files
-        - Backlog and playback history
-        - Watch history
-        - All settings and credentials
-        - Environment configuration
-        - **Note:** This is a drastic action that will exit the application after completion and require re-authentication
-- Exit the application
+Right-click the tray icon to access the app menu with the following sections:
 
-## 🚦 Real-World Performance Timings
+**Main Actions:**
+- **Start/Pause Tracking:** Toggle tracking on demand
+- **Status:** View current monitoring and connection state
 
-**Online:**
-- Player Detection: ~4.2 sec
-- Movie Info Scrobble: ~3.7 sec
-- Notification: ~1.5 sec
-- Completion Detection Delay: ~5.2 sec
-- Completion Sync: ~13.3 sec
-- Completion Notification: ~1.5 sec
+**Scrobbling** - Recovery and threshold controls:
+- **Retry Last Scrobble:** Clears cache for the active file and attempts to re-identify and scrobble it. Use when the wrong title/episode appears.
+- **Sync Backlog Now:** Immediately processes any offline scrobbles waiting in backlog.
+- **Completion Threshold:** Quickly switch between preset watch thresholds (65%, 80%, 90%) or define a custom percentage.
+- **Open Local Watch History:** Browse your tracked movies, shows, and anime in the local viewer.
 
-**Offline:**
-- Movie Scrobble: ~1.2 sec
-- Notification: ~0.5 sec
-- Completion Save: ~3 sec
-- Completion Notification: ~0.5 sec
+**SIMKL** - Account and service management:
+- **Authenticate / Re-authenticate:** Sign in to SIMKL or refresh an expired token.
+- **Open Website:** Visit the SIMKL website.
+- **Open Watch History:** View your watch history on SIMKL.
+
+**Maintenance** - Logs, data, and cache management:
+- **Open Logs:** View application and playback logs.
+- **Open Data Folder:** Access the application data directory.
+- **Clear Backlog:** Delete pending offline scrobbles.
+- **Clear Cache:** Remove media identification cache while preserving logs and settings.
+- **Clear Watch History:** Remove the local `watch_history.json` file and viewer data without affecting your SIMKL account.
+- **Clear Logs:** Reset application and playback logs to capture a fresh session for debugging.
+- **Reset App Data (Danger):** Perform a full reset. Use only when you need a clean re-authentication; the app will exit afterward.
+
+**More** - Additional utilities:
+- **Donate ❤️:** Support the project.
+- **Check for Updates:** Check if a newer version is available.
+- **Help:** Open help documentation.
+- **About:** View application information.
+
+**Exit:** Close the application
 
 ## 🛠️ Common Operations
 
-- **Tray:** Right-click for menu, status, and tools.
+- **Tray:** Right-click for menu, status, and controls.
 - **CLI:**
   ```bash
   simkl-mps start        # Start in background

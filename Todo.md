@@ -25,6 +25,9 @@ Tracks completed features and planned improvements for MPS for SIMKL.
 
 ## 🚧 In Progress
 
+- [ ] Disable Notifications
+- [ ] Directory whitelisting/blacklisting
+
 ## 📝 Planned Features
 
 ### Short Term
